@@ -1,0 +1,25 @@
+signal:
+  sampling_rate: 360
+  duration: 10
+  lead: "II"
+preprocessing:
+  bandpass:
+    low_freq: 0.5
+    high_freq: 45.0
+    order: 4
+  notch:
+    freq: 50.0
+    quality: 30.0
+detection:
+  r_peak:
+    method: "pan_tompkins"
+    threshold_factor: 0.6
+  features:
+    - "rr_intervals"
+    - "heart_rate"
+    - "hrv_sdnn"
+    - "hrv_rmssd"
+    - "qrs_duration"
+classification:
+  model: "random_forest"
+  classes: ["Normal", "AFib", "VTach", "PVC"]
